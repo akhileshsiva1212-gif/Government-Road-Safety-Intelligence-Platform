@@ -42,6 +42,7 @@ class DistractionAnalyzer:
 
         self._frame_index = 0
         self._consec_off = 0  # consecutive off-road frames right now
+        self._consec_phone = 0  # consecutive frames with phone detected
 
     @property
     def fps(self) -> float:
@@ -72,18 +73,24 @@ class DistractionAnalyzer:
         self._consec_off = self._consec_off + 1 if off_road else 0
         off_road_seconds = self._consec_off / self._fps
 
+        # Phone tracking: count consecutive frames with phone visible.
+        self._consec_phone = self._consec_phone + 1 if signals.phone_detected else 0
+        phone_seconds = self._consec_phone / self._fps
+        phone_active = phone_seconds >= self._cfg.phone_consec_seconds
+
         # Off-road fraction over the window, using only frames where a face was found.
         face_frames = [away for found, away in self._frames if found]
         off_road_ratio = (sum(face_frames) / len(face_frames)) if face_frames else 0.0
         ratio_reliable = len(face_frames) >= self._min_frames
 
-        level = self._classify(signals, off_road, off_road_seconds, off_road_ratio, ratio_reliable)
+        level = self._classify(signals, off_road, off_road_seconds, off_road_ratio, ratio_reliable, phone_active)
 
         return DistractionState(
             level=level,
             off_road_ratio=round(off_road_ratio, 3),
             off_road_seconds=round(off_road_seconds, 2),
             direction=direction,
+            phone_detected=phone_active,
             yaw=round(signals.yaw, 3),
             pitch=round(signals.pitch, 3),
             gaze=round(signals.gaze, 3),
@@ -96,9 +103,13 @@ class DistractionAnalyzer:
         off_road_seconds: float,
         off_road_ratio: float,
         ratio_reliable: bool,
+        phone_active: bool = False,
     ) -> str:
         if not signals.face_found:
             return "no_face"
+        # Phone takes priority over head-pose distraction — it is a distinct hazard.
+        if phone_active:
+            return "phone_distraction"
         if off_road and off_road_seconds >= self._cfg.eyes_off_road_seconds:
             return "eyes_off_road"
         if ratio_reliable and off_road_ratio >= self._cfg.off_road_warn:

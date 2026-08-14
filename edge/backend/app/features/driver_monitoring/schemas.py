@@ -23,6 +23,7 @@ class FrameSignals(BaseModel):
     yaw: float = 0.0          # head turn: -1 (left) .. +1 (right); 0 = forward
     pitch: float = 0.0        # head tilt along the eye->chin axis; ~0.5 = forward, higher = down
     gaze: float = 0.0         # horizontal gaze offset: -0.5 .. +0.5; 0 = looking straight
+    phone_detected: bool = False  # true when the browser COCO detector sees a cell phone
 
 
 class DrowsinessState(BaseModel):
@@ -43,6 +44,7 @@ class DistractionState(BaseModel):
     off_road_ratio: float     # fraction of recent frames looking away (0..1)
     off_road_seconds: float   # continuous current look-away duration
     direction: str            # "forward" | "left" | "right" | "up" | "down"
+    phone_detected: bool = False   # True when a phone has been held up for ≥1 s
     yaw: float
     pitch: float
     gaze: float
@@ -81,3 +83,4 @@ class DistractionConfig:
     window_seconds: float = 6.0       # sliding window for the off-road fraction
     off_road_warn: float = 0.5        # off-road fraction at/above this -> distracted
     eyes_off_road_seconds: float = 2.5  # continuous look-away -> eyes_off_road (warning)
+    phone_consec_seconds: float = 1.0   # phone visible for this long -> phone_distraction

@@ -32,6 +32,12 @@ class Settings(BaseSettings):
     jwt_secret: str = "dev-only-change-me"
     jwt_expire_minutes: int = 60
 
+    # ---- GRSIP AI Knowledge Hub (optional LLM, OpenAI-compatible endpoint) ----
+    # When unset/unreachable, the assistant falls back to the data-driven intent engine.
+    llm_api_key: str = ""
+    llm_base_url: str = "https://api.freemodel.dev/v1"
+    llm_model: str = "gpt-5.6-sol"
+
     # ---- Database ----
     database_url: str = "sqlite:///./nexasecure.sqlite3"
 

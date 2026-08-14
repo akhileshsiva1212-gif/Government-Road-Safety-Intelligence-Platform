@@ -50,6 +50,20 @@ async def lifespan(app: FastAPI):
     logger.info("starting NexaSecure edge backend v%s (env=%s)", __version__, settings.env)
 
     init_db()
+    # GRSIP platform: seed the Chennai demonstration dataset on first startup,
+    # bridge Prevent advisories into the emergency pipeline and start the
+    # platform background services (all additive to the edge pipeline below).
+    from app.features.gov_environment.service import weather_service
+    from app.features.gov_manage.fleet_sim import fleet_simulator
+    from app.features.gov_monitor.service import live_ticker
+    from app.features.gov_respond.bridge import register_bridge
+    from app.features.gov_seed.service import seed_if_empty
+
+    seed_if_empty()
+    register_bridge()                    # Prevent SOS/crash advisories → GRSIP emergencies
+    fleet_simulator.start()              # simulated GPS movement for the government fleet
+    live_ticker.start()                  # live traffic fluctuation + occasional incidents
+    weather_service.start()              # Chennai weather via Open-Meteo (30 min refresh)
     event_bus.subscribe(_persist_event)  # store advisories
     register_realtime()                  # broadcast advisories to dashboards
     vehicle_monitor.start()              # idle until a real OBD adapter is connected
@@ -65,6 +79,9 @@ async def lifespan(app: FastAPI):
 
     yield
 
+    await weather_service.stop()
+    await live_ticker.stop()
+    await fleet_simulator.stop()
     await sos_service.stop()
     await fusion_monitor.stop()
     await maintenance_monitor.stop()

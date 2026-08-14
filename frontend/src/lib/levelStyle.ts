@@ -80,6 +80,13 @@ export const DISTRACTION_STYLE: Record<DistractionLevel | 'warming_up', LevelSty
     ring: '#fb7185',
     glow: 'shadow-glow-crit',
   },
+  phone_distraction: {
+    label: '📱 Phone in hand',
+    text: 'text-nexa-crit',
+    chip: 'border-nexa-crit/40 text-nexa-crit bg-nexa-crit/10',
+    ring: '#fb7185',
+    glow: 'shadow-glow-crit',
+  },
   no_face: {
     label: 'No Face',
     text: 'text-slate-300',

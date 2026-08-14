@@ -12,11 +12,13 @@ router = APIRouter(prefix="/sos", tags=["sos"])
 
 class ArmRequest(BaseModel):
     reason: str = "Manual SOS"
+    lat: float | None = None   # GPS latitude from browser Geolocation API
+    lng: float | None = None   # GPS longitude from browser Geolocation API
 
 
 @router.get("/status")
 async def status() -> dict:
-    """Return the current SOS state and countdown."""
+    """Return the current SOS state, countdown, and last-known GPS coordinates."""
     return service.status()
 
 
@@ -24,11 +26,10 @@ async def status() -> dict:
 async def arm(req: ArmRequest) -> dict:
     """Manually arm the SOS countdown (driver-initiated emergency).
 
-    `async` so the handler runs on the event loop — `service.arm()` schedules the countdown
-    via `asyncio.create_task`, which needs a running loop (a sync handler would run in a
-    threadpool with no loop and fail).
+    `lat` and `lng` are optional — sent by the browser when Geolocation permission
+    has been granted. They are stored and included in the dispatch advisory.
     """
-    return service.arm(reason=req.reason, auto=False)
+    return service.arm(reason=req.reason, auto=False, lat=req.lat, lng=req.lng)
 
 
 @router.post("/cancel")

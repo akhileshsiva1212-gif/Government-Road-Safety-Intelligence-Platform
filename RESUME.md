@@ -1,9 +1,35 @@
 # RESUME HERE 👋
 
-Quick pickup guide for NexaSecure AI. Last worked: **2026-06-13**.
+Quick pickup guide for NexaSecure AI + GRSIP. Last worked: **2026-08-07**.
 
-Project location: `C:\Users\leoak\nexasecure-ai`
+Project location: `/c/Users/leoak/OneDrive/Apps/projects/nexasecure-ai` (**MOVED** — old `~/nexasecure-ai` is gone)
 (Note: bash lands in `/c/Users/leoak`; always use absolute paths.)
+
+---
+
+## 🏛️ GRSIP — Government Road Safety Intelligence Platform (2026-08-06)
+
+A second product on top of the same backend. Theme: **Obsidian Amber** (graphite surfaces, amber `#F5A623` accent, emerald AI accent `#34D399`). Login: **admin / grsip@2026**.
+
+Frontend lives at `frontend/src/platform/` — `PlatformApp.tsx` is the root, `pages/` has one folder per module.
+
+**7 modules (nav tabs):**
+
+| Module | Route | Sub-sections |
+|---|---|---|
+| **Command Center** | `/` | AI Executive Brief, live stats bar (roads/cameras/incidents/emergency ops/safety index/traffic/resolved/complaints), Priority Action Center |
+| **Prevent** | `/prevent` | Embeds full NexaSecure AI app as-is (`PreventShell.tsx` lazy-loads `App`) |
+| **Monitor** | `/monitor/*` | Road · Traffic · Infrastructure · Emergency · Environment · Analytics · Reports |
+| **Analyze** | `/analyze/*` | Risk Assessment · Black Spot Analysis · AI Predictions · Trend Analysis · AI Recommendations · Reports |
+| **Respond** | `/respond/*` | Emergency Response · Incident Management · Complaint Management · Citizen Engagement · Notifications · Work Orders |
+| **Manage** | `/manage/*` | Live City Dashboard (6-layer map) · Departments · Fleet · Assets · User Management · Reports & Analytics |
+| **Improve** | `/improve/*` | Road Safety Index · Budget Planning · Policy Recommendations · Government KPI Dashboard · Improvement Timeline · KPI Reports |
+
+**Backend gov features** (`edge/backend/app/features/gov_*`): `gov_core` (roads/cameras/assets), `gov_auth`, `gov_analyze`, `gov_environment` (Open-Meteo Chennai weather), `gov_manage`, `gov_monitor`, `gov_respond`, `gov_improve`, `gov_assistant` (AI chat), `gov_search`, `gov_seed` (seed data, demo login).
+
+**2026-08-06 bug fix:** Recharts v3 crashed blank because a chart data object used the key `ref` (`{ ref: e.ref_no.slice(-4), eta }` in `MonitorModule.tsx` Response ETA chart). React treats a `ref` data key as a string ref and throws. **Never name a chart data field `ref`** — renamed to `refNo`. (`ManageModule.tsx` also has `ref` fields but those go to MapView, not recharts — safe.)
+
+**Re-theme history:** picked Obsidian+Amber after rejecting "Government Midnight" blue and an intermediate violet pass. `tailwind.config.js` uses a `blue` ramp override mapping all `text-blue-400` etc. to amber — keep this trick for future re-themes.
 
 ---
 
@@ -227,14 +253,14 @@ during sustained overheat). Apply the edge-triggered pattern used in `driver_mon
 
 **Terminal 1 — backend** (open http://localhost:8000/docs):
 ```bash
-cd /c/Users/leoak/nexasecure-ai/edge/backend
+cd /c/Users/leoak/OneDrive/Apps/projects/nexasecure-ai/edge/backend
 source .venv/Scripts/activate
 uvicorn app.main:app --reload --port 8000
 ```
 
 **Terminal 2 — frontend** (open http://localhost:5173 on this laptop):
 ```bash
-cd /c/Users/leoak/nexasecure-ai/frontend
+cd /c/Users/leoak/OneDrive/Apps/projects/nexasecure-ai/frontend
 npm run dev
 ```
 
@@ -244,14 +270,14 @@ HTTPS, which comes in the deployment phase).
 ## 🧪 Verify
 ```bash
 # Backend tests (expect 73 passed)
-cd /c/Users/leoak/nexasecure-ai/edge/backend && source .venv/Scripts/activate && python -m pytest -q
+cd /c/Users/leoak/OneDrive/Apps/projects/nexasecure-ai/edge/backend && source .venv/Scripts/activate && python -m pytest -q
 # Frontend type-check + build
-cd /c/Users/leoak/nexasecure-ai/frontend && npm run build
+cd /c/Users/leoak/OneDrive/Apps/projects/nexasecure-ai/frontend && npm run build
 ```
 
 ## 🔌 Run with REAL OBD data (optional — needs the extra deps)
 ```bash
-cd /c/Users/leoak/nexasecure-ai/edge/backend && source .venv/Scripts/activate
+cd /c/Users/leoak/OneDrive/Apps/projects/nexasecure-ai/edge/backend && source .venv/Scripts/activate
 pip install -r requirements-obd.txt        # python-OBD (+ pyserial) and the dev emulator
 # Option A: plug in a real ELM327 (USB/serial)
 # Option B: run the software emulator (easiest under WSL on Windows):

@@ -28,5 +28,6 @@ def init_db() -> None:
     """Create tables if they don't exist. Safe to call on every startup."""
     # Import models so they register with the metadata before create_all.
     from app.db import models  # noqa: F401
+    from app.db import gov_models  # noqa: F401  (GRSIP platform tables, additive)
 
     Base.metadata.create_all(bind=engine)

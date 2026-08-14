@@ -1,0 +1,303 @@
+/* GRSIP platform stylesheet — "Government Navy" command centre theme.
+   Loaded only by PlatformApp; NexaSecure (Prevent) styles are untouched. */
+
+@import 'leaflet/dist/leaflet.css';
+
+/* ---------- Base ---------- */
+.gov-root {
+  background:
+    radial-gradient(1400px 600px at 70% -8%,  rgba(59,130,246,0.12), transparent 60%),
+    radial-gradient(900px 500px at 5% 100%,   rgba(52,211,153,0.06), transparent 55%),
+    radial-gradient(600px 400px at 100% 50%,  rgba(29,78,216,0.08),  transparent 50%),
+    #060C18;
+  color: #F0F4FF;
+  min-height: 100vh;
+  font-feature-settings: 'cv02','cv03';
+}
+
+/* ---------- Cards ---------- */
+.gov-card {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 50%, rgba(0,0,0,0.2) 100%),
+    #0D1B30;
+  border: 1px solid rgba(99,132,199,0.22);
+  border-radius: 0.875rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.09),
+    inset 0 -1px 0 rgba(0,0,0,0.35),
+    0 4px 20px rgba(0,0,0,0.55),
+    0 1px 4px  rgba(0,0,0,0.35);
+}
+.gov-card-hover {
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 200ms ease;
+}
+.gov-card-hover:hover {
+  border-color: rgba(59,130,246,0.5);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 50%, rgba(0,0,0,0.22) 100%),
+    #112240;
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.13),
+    inset 0 -1px 0 rgba(0,0,0,0.45),
+    0 10px 32px rgba(0,0,0,0.65),
+    0 0  24px rgba(59,130,246,0.18);
+}
+
+/* Module card sheen */
+.gov-module-card { position: relative; overflow: hidden; cursor: pointer; }
+.gov-module-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(59,130,246,0.09) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 480ms ease;
+  pointer-events: none;
+}
+.gov-module-card:hover::after { transform: translateX(110%); }
+.gov-module-card:active { transform: translateY(0) scale(0.996); }
+
+.gov-section-title {
+  font-size: 0.6875rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #6B7BA4;
+}
+
+/* AI panel */
+.gov-ai-panel {
+  border: 1px solid rgba(52,211,153,0.28);
+  background:
+    linear-gradient(145deg, rgba(52,211,153,0.09) 0%, rgba(52,211,153,0.02) 60%, rgba(0,0,0,0.1) 100%),
+    #0D1B30;
+  border-radius: 0.875rem;
+  box-shadow:
+    inset 0 1px 0 rgba(52,211,153,0.14),
+    inset 0 -1px 0 rgba(0,0,0,0.28),
+    0 4px 16px rgba(0,0,0,0.48);
+}
+
+/* ---------- Tables ---------- */
+.gov-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.gov-table thead th {
+  text-align: left; font-size: 0.6875rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #6B7BA4;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid rgba(99,132,199,0.2);
+  background: rgba(255,255,255,0.02); white-space: nowrap;
+}
+.gov-table tbody td {
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid rgba(99,132,199,0.08);
+  color: #C7D2E8; vertical-align: middle;
+}
+.gov-table tbody tr { transition: background-color 100ms ease; }
+.gov-table tbody tr:hover { background: rgba(59,130,246,0.07); }
+
+/* ---------- Inputs ---------- */
+.gov-input {
+  background: #060C18;
+  border: 1px solid rgba(99,132,199,0.25);
+  border-radius: 0.5rem;
+  color: #F0F4FF; font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem; outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.gov-input::placeholder { color: #6B7BA4; }
+.gov-input:focus {
+  border-color: rgba(59,130,246,0.7);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.16);
+}
+
+/* ---------- Buttons — 3D tactile ---------- */
+.gov-btn {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600;
+  padding: 0.5rem 1.1rem; overflow: hidden; white-space: nowrap; cursor: pointer;
+  transition: transform 70ms ease, box-shadow 70ms ease, filter 70ms ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.24),
+    inset 0 -2px 0 rgba(0,0,0,0.38),
+    0 4px 12px rgba(0,0,0,0.45),
+    0 1px 3px rgba(0,0,0,0.3);
+}
+.gov-btn:hover  { filter: brightness(1.12); }
+.gov-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(0,0,0,0.32),
+    inset 0 -1px 0 rgba(255,255,255,0.07),
+    0 1px 4px rgba(0,0,0,0.4);
+  filter: brightness(0.94);
+}
+
+.gov-btn-primary {
+  background: linear-gradient(180deg, #5B9DF7 0%, #3B82F6 45%, #1D5FD4 100%);
+  color: #fff; border: 1px solid #1A50B8;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.gov-btn-primary:hover {
+  background: linear-gradient(180deg, #6EAEFF 0%, #4B92FF 45%, #2568E0 100%);
+}
+
+.gov-btn-ghost {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+  color: #C7D2E8; border: 1px solid rgba(99,132,199,0.28);
+}
+.gov-btn-ghost:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.06) 100%);
+  border-color: rgba(59,130,246,0.45); color: #F0F4FF;
+}
+
+.gov-btn-ai {
+  background: linear-gradient(180deg, rgba(52,211,153,0.3) 0%, rgba(52,211,153,0.15) 100%);
+  color: #6ee7b7; border: 1px solid rgba(52,211,153,0.48);
+}
+.gov-btn-ai:hover {
+  background: linear-gradient(180deg, rgba(52,211,153,0.42) 0%, rgba(52,211,153,0.24) 100%);
+}
+
+/* Shimmer sweep */
+.gov-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0s; pointer-events: none;
+}
+.gov-btn:hover::before { transform: translateX(120%); transition: transform 420ms ease; }
+
+/* ---------- Badges ---------- */
+.gov-badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  border-radius: 9999px; font-size: 0.6563rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.25rem 0.65rem; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(0,0,0,0.28), 0 2px 6px rgba(0,0,0,0.32);
+}
+.gov-badge-ok      { background: linear-gradient(180deg, rgba(34,197,94,0.20)  0%, rgba(34,197,94,0.11)  100%); color: #4ade80; border: 1px solid rgba(34,197,94,0.38); }
+.gov-badge-warn    { background: linear-gradient(180deg, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.11) 100%); color: #fbbf24; border: 1px solid rgba(245,158,11,0.38); }
+.gov-badge-orange  { background: linear-gradient(180deg, rgba(249,115,22,0.20) 0%, rgba(249,115,22,0.11) 100%); color: #fb923c; border: 1px solid rgba(249,115,22,0.38); }
+.gov-badge-crit    { background: linear-gradient(180deg, rgba(220,38,38,0.25)  0%, rgba(220,38,38,0.15)  100%); color: #f87171; border: 1px solid rgba(220,38,38,0.48); }
+.gov-badge-info    { background: linear-gradient(180deg, rgba(59,130,246,0.22) 0%, rgba(59,130,246,0.12) 100%); color: #93c5fd; border: 1px solid rgba(59,130,246,0.42); }
+.gov-badge-ai      { background: linear-gradient(180deg, rgba(52,211,153,0.20) 0%, rgba(52,211,153,0.11) 100%); color: #34d399; border: 1px solid rgba(52,211,153,0.38); }
+.gov-badge-neutral { background: linear-gradient(180deg, rgba(99,132,199,0.15) 0%, rgba(99,132,199,0.08) 100%); color: #93A8D4; border: 1px solid rgba(99,132,199,0.28); }
+
+/* ---------- Status dot ---------- */
+.gov-dot { width: 7px; height: 7px; border-radius: 9999px; display: inline-block; }
+.gov-dot-live { animation: govLivePulse 1.8s ease-in-out infinite; }
+@keyframes govLivePulse {
+  0%,100% { box-shadow: 0 0 0 0   rgba(34,197,94,0.5); }
+  50%     { box-shadow: 0 0 0 5px rgba(34,197,94,0); }
+}
+
+/* ---------- Scrollbars ---------- */
+.gov-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.gov-scroll::-webkit-scrollbar-track { background: transparent; }
+.gov-scroll::-webkit-scrollbar-thumb { background: rgba(99,132,199,0.25); border-radius: 6px; }
+.gov-scroll::-webkit-scrollbar-thumb:hover { background: rgba(99,132,199,0.45); }
+
+/* ---------- Leaflet ---------- */
+.gov-map .leaflet-container { background: #060C18; font-family: inherit; border-radius: 0.75rem; }
+.gov-map .leaflet-control-zoom a { background: #0D1B30; color: #C7D2E8; border-color: rgba(99,132,199,0.22); }
+.gov-map .leaflet-control-zoom a:hover { background: #112240; }
+.gov-map .leaflet-control-attribution { background: rgba(6,12,24,0.8); color: #6B7BA4; font-size: 9px; }
+.gov-map .leaflet-control-attribution a { color: #93A8D4; }
+.gov-map .leaflet-popup-content-wrapper, .gov-map .leaflet-popup-tip {
+  background: #0D1B30; color: #F0F4FF;
+  border: 1px solid rgba(99,132,199,0.25);
+  box-shadow: 0 14px 36px -12px rgba(0,0,0,0.85);
+}
+.gov-map .leaflet-popup-content { margin: 10px 12px; font-size: 12px; line-height: 1.45; }
+.gov-map .leaflet-popup-close-button { color: #6B7BA4; }
+
+.gov-marker { border-radius: 9999px; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 3px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.6); }
+.gov-marker-pulse { animation: govMarkerPulse 1.6s ease-in-out infinite; }
+@keyframes govMarkerPulse {
+  0%,100% { box-shadow: 0 0 0 3px rgba(0,0,0,0.4), 0 0 0 0   rgba(220,38,38,0.55); }
+  50%     { box-shadow: 0 0 0 3px rgba(0,0,0,0.4), 0 0 0 10px rgba(220,38,38,0); }
+}
+.gov-camera-marker { display: flex; align-items: center; justify-content: center; border-radius: 9999px; border: 2px solid rgba(255,255,255,0.8); box-shadow: 0 0 0 4px rgba(59,130,246,0.3), 0 2px 10px rgba(0,0,0,0.6); }
+.gov-cluster { display: flex; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(59,130,246,0.88); color: #fff; font-weight: 700; font-size: 11px; border: 2px solid rgba(255,255,255,0.7); box-shadow: 0 0 0 5px rgba(59,130,246,0.28), 0 4px 12px rgba(0,0,0,0.6); }
+.gov-fleet-marker { display: flex; align-items: center; justify-content: center; border-radius: 0.375rem; font-size: 11px; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+
+/* ---------- Motion ---------- */
+.gov-fade-in { animation: govFadeIn 220ms ease-out both; }
+@keyframes govFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.gov-page-in { animation: govPageIn 260ms cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes govPageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.gov-drawer-in { animation: govDrawerIn 240ms cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes govDrawerIn { from { transform: translateX(60px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+.gov-stagger > * { animation: govPageIn 320ms cubic-bezier(0.22,1,0.36,1) both; }
+.gov-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.gov-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.gov-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.gov-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.gov-stagger > *:nth-child(5) { animation-delay: 160ms; }
+.gov-stagger > *:nth-child(6) { animation-delay: 200ms; }
+.gov-stagger > *:nth-child(7) { animation-delay: 240ms; }
+.gov-stagger > *:nth-child(8) { animation-delay: 280ms; }
+
+.gov-skeleton { position: relative; overflow: hidden; background: rgba(99,132,199,0.08); border-radius: 0.375rem; }
+.gov-skeleton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(99,132,199,0.1), transparent); animation: govShimmer 1.6s linear infinite; }
+@keyframes govShimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* ---------- Hero: animated isometric grid ---------- */
+.gov-hero-grid { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.gov-hero-grid::before {
+  content: '';
+  position: absolute; left: -50%; right: -50%; top: 40%; bottom: -30%;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(560px) rotateX(60deg);
+  transform-origin: center top;
+  animation: govGridScroll 14s linear infinite;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 78%, transparent);
+}
+@keyframes govGridScroll { from { background-position: 0 0; } to { background-position: 0 48px; } }
+
+/* Orbit rings */
+.gov-orbit     { animation: govOrbit 22s linear infinite; transform-origin: center; }
+.gov-orbit-rev { animation: govOrbit 30s linear infinite reverse; transform-origin: center; }
+@keyframes govOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Float */
+.gov-float      { animation: govFloat 5.5s ease-in-out infinite; }
+.gov-float-slow { animation: govFloat 8s ease-in-out infinite; }
+@keyframes govFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Scanline */
+.gov-scanline { position: relative; overflow: hidden; }
+.gov-scanline::after {
+  content: ''; position: absolute; inset-inline: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(52,211,153,0.65), transparent);
+  animation: govScan 3.4s ease-in-out infinite; pointer-events: none;
+}
+@keyframes govScan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* Glassmorphism (login card) */
+.gov-glass {
+  background: linear-gradient(160deg, rgba(13,27,48,0.88), rgba(6,12,24,0.93));
+  border: 1px solid rgba(99,132,199,0.25);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 32px 72px -28px rgba(0,0,0,0.95);
+}
+
+/* Recharts */
+.gov-chart .recharts-cartesian-grid line { stroke: rgba(99,132,199,0.1); }
+.gov-chart .recharts-text { fill: #6B7BA4; font-size: 11px; }
+.gov-chart .recharts-default-tooltip { background: #0D1B30 !important; border: 1px solid rgba(99,132,199,0.25) !important; border-radius: 8px; }
+
+/* Responsive */
+@media (max-width: 1100px) { .gov-responsive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 720px)  { .gov-responsive-grid { grid-template-columns: 1fr !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gov-fade-in, .gov-page-in, .gov-drawer-in, .gov-stagger > *,
+  .gov-hero-grid::before, .gov-orbit, .gov-orbit-rev, .gov-float,
+  .gov-float-slow, .gov-scanline::after, .gov-skeleton::after { animation: none !important; }
+}

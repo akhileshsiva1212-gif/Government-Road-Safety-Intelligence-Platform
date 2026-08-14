@@ -24,10 +24,7 @@ export function DistractionCard() {
     const tick = () => api.distraction().then((d) => active && setData(d)).catch(() => {})
     tick()
     const id = setInterval(tick, 1000)
-    return () => {
-      active = false
-      clearInterval(id)
-    }
+    return () => { active = false; clearInterval(id) }
   }, [])
 
   const level = data?.status ?? 'warming_up'
@@ -35,6 +32,7 @@ export function DistractionCard() {
   const style = DISTRACTION_STYLE[level]
   const live = data?.live ?? false
   const direction = s ? DIRECTION_LABEL[s.direction] : '—'
+  const isPhone = level === 'phone_distraction'
 
   return (
     <section className={`glass p-4 ${style.glow}`}>
@@ -48,6 +46,15 @@ export function DistractionCard() {
         </div>
       </header>
 
+      {isPhone && (
+        <div className="mb-3 flex items-center gap-2 rounded-lg border border-nexa-crit/40 bg-nexa-crit/10 px-3 py-2">
+          <span className="text-lg">📱</span>
+          <span className="text-sm font-semibold text-nexa-crit">
+            Phone detected in hand — put it down now.
+          </span>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Metric label="Looking" value={direction} />
         <Metric label="Off-road" value={s ? Math.round(s.off_road_ratio * 100) : undefined} unit="%" />
@@ -59,6 +66,7 @@ export function DistractionCard() {
         {level === 'attentive' && 'Driver is watching the road.'}
         {level === 'distracted' && 'Frequent glances away — keep your eyes on the road.'}
         {level === 'eyes_off_road' && 'Eyes off the road too long — look forward now.'}
+        {level === 'phone_distraction' && 'Phone in hand detected — this is a critical distraction.'}
         {level === 'no_face' && 'Driver face not detected by the cabin camera.'}
         {level === 'warming_up' && 'Enable the Driver Monitoring camera to begin.'}
       </p>

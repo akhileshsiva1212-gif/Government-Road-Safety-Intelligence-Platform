@@ -57,7 +57,7 @@ export interface Drowsiness {
   live: boolean
 }
 
-export type DistractionLevel = 'attentive' | 'distracted' | 'eyes_off_road' | 'no_face'
+export type DistractionLevel = 'attentive' | 'distracted' | 'eyes_off_road' | 'phone_distraction' | 'no_face'
 export type LookDirection = 'forward' | 'left' | 'right' | 'up' | 'down'
 
 export interface DistractionState {
@@ -65,6 +65,7 @@ export interface DistractionState {
   off_road_ratio: number
   off_road_seconds: number
   direction: LookDirection
+  phone_detected: boolean
   yaw: number
   pitch: number
   gaze: number
@@ -83,6 +84,7 @@ export interface FrameSignals {
   yaw: number
   pitch: number
   gaze: number
+  phone_detected?: boolean  // set by the browser COCO detector when a cell phone is visible
 }
 
 // Response of POST /driver/ingest: drowsiness at the top level (back-compatible) plus a
@@ -189,6 +191,8 @@ export interface SosStatus {
   auto: boolean
   countdown_seconds: number
   seconds_remaining: number
+  lat: number | null
+  lng: number | null
 }
 
 // ---- My Mood (wake-up audio) ----

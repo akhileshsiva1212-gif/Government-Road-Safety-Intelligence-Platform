@@ -67,7 +67,8 @@ export const api = {
 
   // SOS emergency state machine.
   sos: () => getJson<SosStatus>('/api/v1/sos/status'),
-  armSos: (reason = 'Manual SOS'): Promise<Response> => postJson('/api/v1/sos/arm', { reason }),
+  armSos: (reason = 'Manual SOS', lat?: number, lng?: number): Promise<Response> =>
+    postJson('/api/v1/sos/arm', { reason, lat: lat ?? null, lng: lng ?? null }),
   cancelSos: (): Promise<Response> => postJson('/api/v1/sos/cancel'),
   resetSos: (): Promise<Response> => postJson('/api/v1/sos/reset'),
 

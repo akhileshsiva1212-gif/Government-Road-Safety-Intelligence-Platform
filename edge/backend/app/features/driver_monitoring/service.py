@@ -165,6 +165,11 @@ _DISTRACTION_ADVISORY: dict[str, tuple[Severity, str, str]] = {
         "driver_eyes_off_road",
         "Eyes off the road too long — look forward now.",
     ),
+    "phone_distraction": (
+        Severity.CRITICAL,
+        "driver_phone_distraction",
+        "Phone detected in hand — put it down and focus on the road.",
+    ),
 }
 
 

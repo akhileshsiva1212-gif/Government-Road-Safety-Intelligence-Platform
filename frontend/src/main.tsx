@@ -1,10 +1,11 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './app/App'
+// GRSIP platform shell — mounts the untouched NexaSecure app at /prevent.
+import PlatformApp from './platform/PlatformApp'
 import './styles/index.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <PlatformApp />
   </React.StrictMode>,
 )
